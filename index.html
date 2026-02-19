@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Book Store</title>
+  <link rel="stylesheet" href="/Users/rajesh_paruchuri/Documents/Personal_Projects/FastAPI/frontend/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>Book Store</h1>
+      <p class="sub">Add or delete books using only Title and Author.</p>
+    </header>
+
+    <!-- ONLY TWO INPUTS -->
+    <section class="card">
+      <form class="form" method="post">
+        <label>
+          Title
+          <input type="text" name="title" placeholder="e.g., Harry Potter" required />
+        </label>
+
+        <label>
+          Author
+          <input type="text" name="author" placeholder="e.g., J.K. Rowling" />
+        </label>
+
+        <div class="buttons">
+          <!-- Add -->
+          <button class="btn" type="submit" formaction="/add">Add Book</button>
+
+          <!-- Delete by Title (Author ignored) -->
+          <button class="btn danger" type="submit" formaction="/delete">
+            Delete by Title
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- BOTTOM SECTION: CURRENT AVAILABLE LIST -->
+    <section class="card">
+      <h2>Available Books</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for b in books %}
+          <tr>
+            <td>{{ b.id }}</td>
+            <td>{{ b.title }}</td>
+            <td>{{ b.author }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="3" class="muted">No books available.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</body>
+</html>

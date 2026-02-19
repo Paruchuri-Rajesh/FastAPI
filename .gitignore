@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.py[cod]
+myenv/
+
+# Node
+node_modules/
+
+# OS
+.DS_Store
